@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadly Hydrate — ¡Hidrátate sin límites!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Metal+Mania&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --bg-dark:    #080808;
+            --bg-card:    #111111;
+            --bg-section: #0d0d0d;
+            --lime:       #b8ff00;
+            --red:        #ff2828;
+            --white:      #ffffff;
+            --gray:       #aaaaaa;
+            --border:     rgba(184, 255, 0, 0.2);
+        }
+
+        /* ===== RESET ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--white);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 2px; }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(8, 8, 8, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 0 7px rgba(184,255,0,0.3));
+            transition: filter .3s, transform .3s;
+        }
+        .nav-logo:hover img {
+            filter: drop-shadow(0 0 14px rgba(184,255,0,0.6));
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 44px;
+        }
+
+        .nav-menu a {
+            color: var(--gray);
+            text-decoration: none;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 17px;
+            letter-spacing: 3.5px;
+            transition: color .3s;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--lime);
+            transition: width .3s;
+        }
+
+        .nav-menu a:hover { color: var(--lime); }
+        .nav-menu a:hover::after { width: 100%; }
+
+        /* ===== HERO / INICIO ===== */
+        #inicio {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background layers */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 18% 55%, rgba(184,255,0,.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,40,40,.07) 0%, transparent 45%),
+                linear-gradient(140deg, #080808 0%, #111 55%, #050505 100%);
+            z-index: 0;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(184,255,0,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(184,255,0,.025) 1px, transparent 1px);
+            background-size: 55px 55px;
+            z-index: 1;
+        }
+
+        /* Big decorative letters */
+        .hero-deco {
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Metal Mania', cursive;
+            font-size: 320px;
+            color: rgba(184,255,0,.028);
+            line-height: 1;
+            z-index: 2;
+            pointer-events: none;
+            user-select: none;
+        }
+
+
+
+        /* Animated drip lines */
+        .drip {
+            position: absolute;
+            width: 2px;
+            border-radius: 2px;
+            background: linear-gradient(to bottom, var(--lime), transparent);
+            opacity: 0;
+            animation: drip linear infinite;
+            z-index: 3;
+        }
+        @keyframes drip {
+            0%   { opacity: 0; transform: translateY(-30px); }
+            10%  { opacity: .35; }
+            90%  { opacity: .08; }
+            100% { opacity: 0; transform: translateY(105vh); }
+        }
+
+        /* ===== INICIO: TEXT BLOCK (above / over the banner) ===== */
+        .inicio-content {
+            position: relative;
+            z-index: 10;
+            padding: 120px 60px 80px;
+            max-width: 740px;
+            animation: slideUp .9s ease both;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(45px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .kicker {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 12px;
+            letter-spacing: 8px;
+            color: var(--lime);
+            opacity: .75;
+            margin-bottom: 22px;
+        }
+
+        .hero-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: clamp(62px, 9vw, 118px);
+            line-height: .88;
+            text-shadow: 0 0 70px rgba(184,255,0,.18);
+            margin-bottom: 12px;
+        }
+        .hero-title .t1 { color: var(--lime); display: block; }
+        .hero-title .t2 { color: var(--white); display: block; }
+
+        .hero-slogan {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 21px;
+            letter-spacing: 6px;
+            color: var(--red);
+            margin: 22px 0 28px;
+        }
+
+        .hero-intro {
+            font-size: 17px;
+            line-height: 1.85;
+            color: var(--gray);
+            max-width: 560px;
+            margin-bottom: 36px;
+        }
+        .hero-intro strong { color: var(--lime); }
+
+        /* Objectives */
+        .obj-label {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 12px;
+            letter-spacing: 6px;
+            color: var(--gray);
+            margin-bottom: 14px;
+        }
+
+        .objectives { display: flex; flex-direction: column; gap: 10px; max-width: 620px; }
+
+        .obj-item {
+            background: rgba(184,255,0,.04);
+            border-left: 3px solid var(--lime);
+            padding: 13px 18px;
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.55;
+            transition: background .25s, color .25s, transform .25s;
+        }
+        .obj-item:hover {
+            background: rgba(184,255,0,.09);
+            color: var(--white);
+            transform: translateX(6px);
+        }
+
+        /* CTA */
+        .cta {
+            display: inline-block;
+            margin-top: 34px;
+            background: var(--lime);
+            color: #000;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 17px;
+            letter-spacing: 4px;
+            padding: 14px 42px;
+            text-decoration: none;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+            transition: background .3s, box-shadow .3s, transform .2s;
+        }
+        .cta:hover {
+            background: #fff;
+            box-shadow: 0 0 32px rgba(184,255,0,.45);
+            transform: translateY(-2px);
+        }
+
+        /* ===== SECTION COMMON ===== */
+        .section { padding: 100px 60px; position: relative; }
+        .section-tag {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 12px;
+            letter-spacing: 8px;
+            color: var(--lime);
+            opacity: .7;
+            margin-bottom: 14px;
+        }
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(42px, 6vw, 74px);
+            line-height: 1;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+        .section-title span { color: var(--lime); }
+        .divider {
+            width: 58px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--lime), var(--red));
+            margin-bottom: 55px;
+        }
+
+        /* ===== NOSOTROS ===== */
+        #nosotros { background: var(--bg-dark); }
+
+        .nosotros-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .nosotros-text p {
+            font-size: 16.5px;
+            line-height: 1.9;
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+        .nosotros-text p strong { color: var(--lime); }
+
+        .nosotros-cards { display: flex; flex-direction: column; gap: 18px; }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,.06);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .3s, transform .3s, box-shadow .3s;
+        }
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: var(--lime);
+        }
+        .info-card:hover {
+            border-color: var(--border);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 38px rgba(0,0,0,.55);
+        }
+        .info-card h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: var(--lime);
+            margin-bottom: 9px;
+        }
+        .info-card p { font-size: 14.5px; color: var(--gray); line-height: 1.6; }
+
+        /* Values */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 65px;
+        }
+
+        .value-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,.05);
+            padding: 26px 22px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .3s, transform .3s;
+        }
+        .value-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, var(--lime), var(--red));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s;
+        }
+        .value-card:hover { border-color: var(--border); transform: translateY(-6px); }
+        .value-card:hover::after { transform: scaleX(1); }
+        .value-card .v-icon { font-size: 28px; margin-bottom: 13px; }
+        .value-card h4 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 17px;
+            letter-spacing: 3px;
+            margin-bottom: 7px;
+        }
+        .value-card p { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+        /* ===== PRODUCTOS ===== */
+        #productos { background: var(--bg-section); }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        /* CSS Can illustration */
+        .can-stage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 340px;
+        }
+
+        .can-glow {
+            position: absolute;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184,255,0,.12) 0%, transparent 70%);
+        }
+
+        .can-wrap {
+            position: relative;
+            z-index: 2;
+            animation: floatCan 3.2s ease-in-out infinite;
+        }
+        @keyframes floatCan {
+            0%,100% { transform: translateY(0)   rotate(-4deg); }
+            50%      { transform: translateY(-16px) rotate(4deg); }
+        }
+
+        .can {
+            width: 150px; height: 270px;
+            background: linear-gradient(140deg, #1c1c1c 0%, #333 28%, #1a1a1a 50%, #2a2a2a 72%, #111 100%);
+            border-radius: 18px 18px 14px 14px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow:
+                -8px 0 22px rgba(0,0,0,.85),
+                8px 0 14px rgba(255,255,255,.04),
+                0 22px 45px rgba(0,0,0,.7),
+                inset -5px 0 15px rgba(0,0,0,.5),
+                inset 5px 0 8px rgba(255,255,255,.04);
+            overflow: hidden;
+        }
+        .can-top {
+            position: absolute;
+            top: 0; left: 8px; right: 8px;
+            height: 33px;
+            background: linear-gradient(180deg, #555 0%, #333 100%);
+            border-radius: 50% 50% 0 0 / 14px 14px 0 0;
+        }
+        .can-ring {
+            position: absolute;
+            top: 7px; left: 50%; transform: translateX(-50%);
+            width: 26px; height: 14px;
+            border: 3px solid #888;
+            border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px;
+        }
+        .can-label {
+            position: absolute;
+            top: 36px; left: 0; right: 0; bottom: 36px;
+            background: linear-gradient(135deg, #090909 0%, #181818 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        .can-brand {
+            font-family: 'Metal Mania', cursive;
+            font-size: 19px;
+            color: var(--lime);
+            text-align: center;
+            line-height: 1.1;
+            text-shadow: 0 0 10px rgba(184,255,0,.5);
+        }
+        .can-skull { font-size: 22px; margin: 7px 0; }
+        .can-sub {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 9px;
+            color: var(--gray);
+            letter-spacing: 2.5px;
+        }
+        .can-tagline {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 7.5px;
+            color: rgba(255,255,255,.25);
+            text-align: center;
+            letter-spacing: .8px;
+            margin-top: 6px;
+        }
+        .can-bottom {
+            position: absolute;
+            bottom: 0; left: 8px; right: 8px;
+            height: 33px;
+            background: linear-gradient(0deg, #444 0%, #333 100%);
+            border-radius: 0 0 11px 11px;
+        }
+
+        /* Product info */
+        .prod-kicker {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 12px;
+            letter-spacing: 7px;
+            color: var(--red);
+            margin-bottom: 18px;
+        }
+        .prod-name {
+            font-family: 'Metal Mania', cursive;
+            font-size: 54px;
+            line-height: .88;
+            text-shadow: 0 0 40px rgba(184,255,0,.18);
+            margin-bottom: 22px;
+        }
+        .prod-name span { color: var(--lime); }
+        .prod-desc {
+            font-size: 16.5px;
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 36px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+        .feat {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            background: rgba(184,255,0,.03);
+            border: 1px solid rgba(184,255,0,.09);
+            transition: background .25s, border-color .25s;
+        }
+        .feat:hover {
+            background: rgba(184,255,0,.07);
+            border-color: rgba(184,255,0,.3);
+        }
+        .feat-icon { font-size: 19px; flex-shrink: 0; }
+        .feat-text h4 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 3px;
+        }
+        .feat-text p { font-size: 12.5px; color: var(--gray); }
+
+        /* Target audience */
+        .target-block {
+            margin-top: 85px;
+            padding-top: 75px;
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .target-card {
+            background: var(--bg-card);
+            padding: 30px 22px;
+            border: 1px solid rgba(255,255,255,.05);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .35s, transform .35s, box-shadow .35s;
+        }
+        .target-card::before {
+            content: '';
+            position: absolute;
+            top: -110%; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(184,255,0,.05) 0%, transparent 100%);
+            transition: top .4s;
+        }
+        .target-card:hover::before { top: 0; }
+        .target-card:hover {
+            border-color: var(--border);
+            transform: translateY(-9px);
+            box-shadow: 0 22px 50px rgba(0,0,0,.55);
+        }
+        .target-card .tc-icon { font-size: 34px; margin-bottom: 14px; }
+        .target-card h4 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 19px;
+            letter-spacing: 3px;
+            margin-bottom: 9px;
+        }
+        .target-card p { font-size: 13.5px; color: var(--gray); line-height: 1.7; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #050505;
+            border-top: 1px solid rgba(184,255,0,.1);
+            padding: 46px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer-logo {
+            font-family: 'Metal Mania', cursive;
+            font-size: 30px;
+            color: var(--lime);
+            text-shadow: 0 0 14px rgba(184,255,0,.35);
+        }
+        .footer-info {
+            text-align: center;
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.85;
+        }
+        .footer-info strong { color: var(--white); }
+        .footer-slogan {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 17px;
+            letter-spacing: 5px;
+            color: var(--red);
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        /* ===== SCROLL: compensar el nav fijo al saltar entre secciones ===== */
+        #inicio, .section { scroll-margin-top: 84px; }
+
+        /* ===== GALERÍA DE PRODUCTOS ===== */
+        .gallery-block {
+            margin-top: 85px;
+            padding-top: 75px;
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+        .gallery-note { font-size: 13px; color: var(--gray); margin-bottom: 34px; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+        .gallery-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,.06);
+            padding: 20px 14px 16px;
+            text-align: center;
+            transition: border-color .3s, transform .3s, box-shadow .3s;
+        }
+        .gallery-item:hover {
+            border-color: var(--border);
+            transform: translateY(-6px);
+            box-shadow: 0 14px 34px rgba(0,0,0,.5);
+        }
+        .gallery-item img { width: 100%; max-width: 140px; height: auto; margin: 0 auto 12px; display: block; }
+        .gallery-item figcaption {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--lime);
+        }
+
+        /* ===== CONTACTO ===== */
+        #contacto { background: var(--bg-section); }
+        .contacto-intro {
+            font-size: 16px;
+            color: var(--gray);
+            max-width: 640px;
+            line-height: 1.8;
+            margin-bottom: 45px;
+        }
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* ================================================================
+           ¿QUÉ SON LOS MEDIA QUERY EN CSS?
+           ================================================================
+           Un media query es una regla de CSS3 que permite aplicar un
+           bloque de estilos SOLO cuando se cumple una condición sobre el
+           dispositivo o la ventana en la que se muestra la página: su
+           ancho o alto, su orientación (vertical/horizontal), su
+           resolución, etc. Gracias a esto, una misma página HTML se puede
+           adaptar automáticamente ("diseño responsive") para verse y
+           funcionar bien tanto en un celular, como en una tablet o en un
+           computador de escritorio, sin necesidad de crear varias
+           versiones distintas del sitio.
+
+           Sintaxis general:
+               @media (condición) { selector { propiedad: valor; } }
+
+           A continuación se usan 3 puntos de quiebre (breakpoints) para
+           este proyecto: 1024px (tablets/portátiles pequeños), 768px
+           (tablets verticales/celulares grandes) y 480px (celulares
+           pequeños). Los dos primeros están comentados como ejemplo.
+           ------------------------------------------------------------- */
+
+        /* Ajustes generales para pantallas medianas (tablets/laptops) */
+        @media (max-width: 1024px) {
+            nav { padding: 0 26px; }
+            .nav-menu { gap: 24px; }
+            .nav-menu a { font-size: 14px; letter-spacing: 2px; }
+            .inicio-content { padding: 110px 34px 70px; }
+            .section { padding: 80px 34px; }
+            .nosotros-grid { grid-template-columns: 1fr; gap: 45px; }
+            .product-layout { grid-template-columns: 1fr; gap: 50px; }
+            .values-grid { grid-template-columns: repeat(2, 1fr); }
+            .target-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .contacto-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* --------------------------------------------------------------
+           EJEMPLO 1 de media query:
+           Cuando el ancho de la pantalla es de 768px o menos (celulares
+           grandes y tablets en vertical), el menú de navegación pasa de
+           una fila horizontal a un bloque en columna que se envuelve
+           (wrap), y las cuadrículas de 2 o 3 columnas se apilan en 1 sola
+           columna para que el contenido siga siendo legible y no se vea
+           apretado en una pantalla angosta.
+           -------------------------------------------------------------- */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; height: auto; padding: 16px 20px; gap: 14px; }
+            .nav-logo img { height: 34px; }
+            .nav-menu { flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
+            .nav-menu a { font-size: 12.5px; letter-spacing: 1.5px; }
+            #inicio { min-height: auto; }
+            .inicio-content { padding: 40px 22px 60px; }
+            .hero-slogan { font-size: 16px; letter-spacing: 3px; }
+            .hero-intro { font-size: 15px; }
+            .section { padding: 60px 22px; }
+            .section-title { font-size: clamp(30px, 8vw, 44px); }
+            .values-grid { grid-template-columns: 1fr; }
+            .features { grid-template-columns: 1fr; }
+            .target-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .contacto-grid { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 18px; text-align: center; padding: 36px 22px; }
+            .footer-slogan { text-align: center; }
+        }
+
+        /* --------------------------------------------------------------
+           EJEMPLO 2 de media query:
+           Cuando el ancho de la pantalla es de 480px o menos (celulares
+           pequeños), se reducen aún más los tamaños de letra, el tamaño
+           de la lata ilustrada y los espaciados, y la galería de sabores
+           pasa a mostrarse en 1 sola columna, para aprovechar mejor el
+           poco espacio horizontal disponible.
+           -------------------------------------------------------------- */
+        @media (max-width: 480px) {
+            .kicker { font-size: 10px; letter-spacing: 5px; }
+            .hero-title { font-size: clamp(46px, 15vw, 64px); }
+            .obj-item { font-size: 13.5px; }
+            .cta { padding: 12px 30px; font-size: 15px; }
+            .prod-name { font-size: 40px; }
+            .can { width: 120px; height: 220px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .nav-menu { gap: 10px 16px; }
+            .nav-menu a { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav>
+    <a class="nav-logo" href="#inicio"><img src="data:image/jpeg;base64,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" alt="Deadly Hydrate Logo"></a>
+    <ul class="nav-menu">
+        <li><a href="#inicio">INICIO</a></li>
+        <li><a href="#nosotros">NOSOTROS</a></li>
+        <li><a href="#productos">PRODUCTOS O SERVICIOS</a></li>
+        <li><a href="#contacto">CONTACTO</a></li>
+    </ul>
+</nav>
+
+
+<!-- ==================== INICIO ==================== -->
+<section id="inicio">
+    <!-- Background layers (banner) -->
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-deco">DH</div>
+<!-- Animated drip lines -->
+    <div class="drip" style="left:12%; height:130px; animation-duration:4.1s; animation-delay:0s;"></div>
+    <div class="drip" style="left:28%; height:85px;  animation-duration:3.6s; animation-delay:1.2s;"></div>
+    <div class="drip" style="left:55%; height:160px; animation-duration:5.2s; animation-delay:0.4s;"></div>
+    <div class="drip" style="left:72%; height:100px; animation-duration:4.4s; animation-delay:2.1s;"></div>
+    <div class="drip" style="left:89%; height:115px; animation-duration:3.9s; animation-delay:1.7s;"></div>
+
+    <!-- TEXTO DE INICIO (encima del banner) -->
+    <div class="inicio-content">
+        <p class="kicker">&#9632; PROYECTO DE EMPRENDIMIENTO &nbsp;·&nbsp; GRADO 11 &nbsp;·&nbsp; COLEGIO VIRTUAL SIGLO XXI</p>
+
+        <h1 class="hero-title">
+            <span class="t1">DEADLY</span>
+            <span class="t2">HYDRATE</span>
+        </h1>
+
+        <p class="hero-slogan">¡HIDRÁTATE SIN LÍMITES!</p>
+
+        <p class="hero-intro">
+            Una bebida hidratante enlatada con <strong>electrolitos naturales</strong>, cero azúcares añadidos
+            y sabor auténtico, disponible con o sin gas. Nació de una idea simple: darle a las personas
+            una alternativa real para que puedan disfrutar cualquier ambiente social
+            <strong>sin presiones y sin comprometer su salud</strong>.
+        </p>
+
+        <p class="obj-label">&#9632; OBJETIVOS DEL PROYECTO</p>
+        <div class="objectives">
+            <div class="obj-item">
+                ?? <strong>Posicionar</strong> a Deadly Hydrate como marca disruptiva en el mercado de bebidas saludables de Colombia y Latinoamérica.
+            </div>
+            <div class="obj-item">
+                ?? <strong>Ofrecer</strong> productos innovadores, sostenibles y visualmente impactantes, elaborados con ingredientes naturales y envases reciclables.
+            </div>
+            <div class="obj-item">
+                ?? <strong>Conectar</strong> auténticamente con los valores y preferencias de consumidores jóvenes entre 18 y 35 años.
+            </div>
+        </div>
+
+        <a class="cta" href="#nosotros">CONÓCENOS</a>
+    </div>
+</section>
+
+
+<!-- ==================== NOSOTROS ==================== -->
+<section id="nosotros" class="section">
+    <p class="section-tag">&#9632; QUIÉNES SOMOS</p>
+    <h2 class="section-title">NOSOTROS <span>/</span></h2>
+    <div class="divider"></div>
+
+    <div class="nosotros-grid">
+
+        <div class="nosotros-text">
+            <p>
+                <strong>Deadly Hydrate</strong> nació en 2024 de una idea simple pero poderosa: ofrecer una bebida que cualquier persona pueda disfrutar en cualquier entorno social sin sentir la presión de consumir alcohol o bebidas energéticas.
+            </p>
+            <p>
+                Fundada por <strong>David Alejandro Romero Sierra</strong>, esta empresa colombiana busca transformar el mercado de bebidas hidratantes al fusionar salud, sostenibilidad ambiental y una identidad visual alternativa que conecte con las nuevas generaciones.
+            </p>
+            <p>
+                Constituida como <strong>Deadly Hydrate S.A.S.</strong>, operamos bajo un modelo flexible y escalable. Iniciamos con un fundador principal, con visión de ampliarse a 3–5 socios y de expandirnos a nivel nacional e internacional hacia el año <strong>2030</strong>.
+            </p>
+            <p>
+                <strong>Misión:</strong> Ofrecer hidratación de alta calidad con diseño disruptivo, inspirando a las nuevas generaciones a cuidar su cuerpo y el planeta sin renunciar a su estilo.
+            </p>
+            <p>
+                <strong>Visión:</strong> Para 2030, ser una de las marcas líderes en bebidas saludables y sostenibles del continente, símbolo de rebeldía consciente e hidratación con actitud.
+            </p>
+            <p>
+                <strong>Objetivos:</strong> Posicionar a Deadly Hydrate como marca disruptiva en el mercado de bebidas saludables de Colombia y Latinoamérica; ofrecer productos innovadores, sostenibles y visualmente impactantes elaborados con ingredientes naturales; y conectar auténticamente con los valores y preferencias de consumidores jóvenes entre 18 y 35 años.
+            </p>
+        </div>
+
+        <div class="nosotros-cards">
+            <div class="info-card">
+                <h3>?? Razón Social</h3>
+                <p>Deadly Hydrate S.A.S. — Sociedad por Acciones Simplificada, tipo de empresa flexible e ideal para emprendimientos en etapa inicial con proyección de crecimiento.</p>
+            </div>
+            <div class="info-card">
+                <h3>?? Fundador</h3>
+                <p>David Alejandro Romero Sierra — emprendedor con experiencia previa en ventas y con pasión por el deporte, la salud y la innovación.</p>
+            </div>
+            <div class="info-card">
+                <h3>?? Ubicación &amp; Mercado</h3>
+                <p>Colombia, con enfoque inicial en barrios y localidades con alta presencia del fútbol amateur y profesional, y expansión hacia toda Latinoamérica.</p>
+            </div>
+            <div class="info-card">
+                <h3>?? Compromiso ODS</h3>
+                <p>Alineados con ODS 10 (Reducción de desigualdades) y ODS 12 (Producción y consumo responsables), con precios justos y envases reciclables.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Valores -->
+    <div class="values-grid">
+        <div class="value-card">
+            <div class="v-icon">??</div>
+            <h4>AUTENTICIDAD</h4>
+            <p>Nos comunicamos con honestidad y permanecemos fieles a nuestra identidad única.</p>
+        </div>
+        <div class="value-card">
+            <div class="v-icon">?</div>
+            <h4>INNOVACIÓN</h4>
+            <p>Apostamos por lo diferente, lo creativo y lo disruptivo en producto, diseño y comunicación.</p>
+        </div>
+        <div class="value-card">
+            <div class="v-icon">??</div>
+            <h4>SOSTENIBILIDAD</h4>
+            <p>Usamos materiales reciclables y promovemos prácticas de producción responsables.</p>
+        </div>
+        <div class="value-card">
+            <div class="v-icon">?????</div>
+            <h4>PASIÓN</h4>
+            <p>Hacemos las cosas con energía, entrega y rebeldía positiva.</p>
+        </div>
+        <div class="value-card">
+            <div class="v-icon">??</div>
+            <h4>COMUNIDAD</h4>
+            <p>Conectamos con personas reales que comparten valores y visión de cambio.</p>
+        </div>
+        <div class="value-card">
+            <div class="v-icon">??</div>
+            <h4>IMPACTO</h4>
+            <p>Contribuimos a la reducción de desigualdades con precios justos y acceso equitativo.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== PRODUCTOS O SERVICIOS ==================== -->
+<section id="productos" class="section">
+    <p class="section-tag">&#9632; LO QUE OFRECEMOS</p>
+    <h2 class="section-title">PRODUCTOS <span>&amp;</span> SERVICIOS</h2>
+    <div class="divider"></div>
+
+    <div class="product-layout">
+
+        <!-- CSS Can illustration -->
+        <div class="can-stage">
+            <div class="can-glow"></div>
+            <div class="can-wrap">
+                <div class="can">
+                    <div class="can-top">
+                        <div class="can-ring"></div>
+                    </div>
+                    <div class="can-label">
+                        <div class="can-brand">DEADLY<br>HYDRATE</div>
+                        <div class="can-skull">??</div>
+                        <div class="can-sub">ELECTROLYTES &bull; NATURAL</div>
+                        <div class="can-tagline">¡HIDRÁTATE SIN LÍMITES!</div>
+                    </div>
+                    <div class="can-bottom"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product text -->
+        <div>
+            <p class="prod-kicker">&#9632; PRODUCTO ESTRELLA</p>
+            <h3 class="prod-name">DEADLY<br><span>HYDRATE</span></h3>
+            <p class="prod-desc">
+                Bebida hidratante enlatada con electrolitos, sin azúcar añadida, elaborada con ingredientes 100% naturales. Disponible con o sin gas, presentada en latas de aluminio reciclable con un diseño visual oscuro, llamativo y de identidad alternativa inconfundible.
+            </p>
+
+            <div class="features">
+                <div class="feat">
+                    <span class="feat-icon">??</span>
+                    <div class="feat-text">
+                        <h4>ELECTROLITOS</h4>
+                        <p>Minerales naturales para hidratación eficaz.</p>
+                    </div>
+                </div>
+                <div class="feat">
+                    <span class="feat-icon">??</span>
+                    <div class="feat-text">
+                        <h4>SIN AZÚCAR</h4>
+                        <p>Cero azúcares añadidos ni edulcorantes artificiales.</p>
+                    </div>
+                </div>
+                <div class="feat">
+                    <span class="feat-icon">??</span>
+                    <div class="feat-text">
+                        <h4>ECO-ENVASE</h4>
+                        <p>Lata de aluminio 100% reciclable.</p>
+                    </div>
+                </div>
+                <div class="feat">
+                    <span class="feat-icon">??</span>
+                    <div class="feat-text">
+                        <h4>INGREDIENTES NATURALES</h4>
+                        <p>Sin conservantes ni aditivos artificiales.</p>
+                    </div>
+                </div>
+                <div class="feat">
+                    <span class="feat-icon">??</span>
+                    <div class="feat-text">
+                        <h4>CON / SIN GAS</h4>
+                        <p>Dos versiones para todos los gustos.</p>
+                    </div>
+                </div>
+                <div class="feat">
+                    <span class="feat-icon">??</span>
+                    <div class="feat-text">
+                        <h4>DISEÑO DISRUPTIVO</h4>
+                        <p>Identidad visual oscura, alternativa e irreverente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Galería de sabores -->
+    <div class="gallery-block">
+        <p class="section-tag">&#9632; NUESTRA LÍNEA DE SABORES</p>
+        <h3 class="section-title" style="font-size:clamp(34px,4.5vw,52px)">GALERÍA <span>DE PRODUCTOS</span></h3>
+        <p class="gallery-note">*Imágenes de referencia ilustrativas de las 4 presentaciones de Deadly Hydrate.</p>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMzQwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjM0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWMxYzFjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzAlIiBzdG9wLWNvbG9yPSIjMzMzMzMzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMWExYTFhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzExMTExMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2FwIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM1NTU1NTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmYyZjJmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iNTAlIiBjeT0iNDUlIiByPSI1NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjYjhmZjAwIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYjhmZjAwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMzQwIiBmaWxsPSIjMGEwYTBhIi8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTUwIiByPSIxMzAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8cmVjdCB4PSI0NSIgeT0iMzUiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjU1IiByeD0iMTYiIGZpbGw9InVybCgjYm9keSkiIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iNDUiIHk9IjM1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjM0IiByeD0iMTYiIGZpbGw9InVybCgjY2FwKSIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI0NSIgcng9IjE1IiByeT0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODg4ODg4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSI1MyIgeT0iODAiIHdpZHRoPSI5NCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiMwZDBkMGQiIG9wYWNpdHk9IjAuOSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMTIwIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiOGZmMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5ERUFETFk8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxNDIiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEiPkhZRFJBVEU8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxNzgiIGZvbnQtc2l6ZT0iMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPiYjOTc2MDs8L3RleHQ+CiAgPHJlY3QgeD0iNjUiIHk9IjE5NiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjE2IiByeD0iMyIgZmlsbD0iI2I4ZmYwMCIgb3BhY2l0eT0iMC4xNSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMjA4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiOGZmMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIyIj5PUklHSU5BTDwvdGV4dD4KICA8dGV4dCB4PSIxMDAiIHk9IjIzMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjciIGZpbGw9IiM5OTk5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5FTEVDVFJPTFlURVMgJiM4MjI2OyBOQVRVUkFMPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMjUwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNi41IiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMC41Ij7CoUhJRFLDgVRBVEUgU0lOIEzDjU1JVEVTITwvdGV4dD4KICA8cmVjdCB4PSI0NSIgeT0iMjcwIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjIwIiByeD0iMTIiIGZpbGw9IiMyYTJhMmEiLz4KPC9zdmc+" alt="Lata Deadly Hydrate sabor Original">
+                <figcaption>ORIGINAL</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMzQwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjM0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWMxYzFjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzAlIiBzdG9wLWNvbG9yPSIjMzMzMzMzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMWExYTFhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzExMTExMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2FwIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM1NTU1NTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmYyZjJmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iNTAlIiBjeT0iNDUlIiByPSI1NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmY0ZjZlIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmY0ZjZlIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMzQwIiBmaWxsPSIjMGEwYTBhIi8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTUwIiByPSIxMzAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8cmVjdCB4PSI0NSIgeT0iMzUiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjU1IiByeD0iMTYiIGZpbGw9InVybCgjYm9keSkiIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iNDUiIHk9IjM1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjM0IiByeD0iMTYiIGZpbGw9InVybCgjY2FwKSIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI0NSIgcng9IjE1IiByeT0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODg4ODg4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSI1MyIgeT0iODAiIHdpZHRoPSI5NCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiMwZDBkMGQiIG9wYWNpdHk9IjAuOSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMTIwIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZjRmNmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5ERUFETFk8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxNDIiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEiPkhZRFJBVEU8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxNzgiIGZvbnQtc2l6ZT0iMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPiYjOTc2MDs8L3RleHQ+CiAgPHJlY3QgeD0iNjUiIHk9IjE5NiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjE2IiByeD0iMyIgZmlsbD0iI2ZmNGY2ZSIgb3BhY2l0eT0iMC4xNSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMjA4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZjRmNmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIyIj5TQU5Ew41BPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMjMyIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEiPkVMRUNUUk9MWVRFUyAmIzgyMjY7IE5BVFVSQUw8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIyNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2LjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIwLjUiPsKhSElEUsOBVEFURSBTSU4gTMONTUlURVMhPC90ZXh0PgogIDxyZWN0IHg9IjQ1IiB5PSIyNzAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjAiIHJ4PSIxMiIgZmlsbD0iIzJhMmEyYSIvPgo8L3N2Zz4=" alt="Lata Deadly Hydrate sabor Sandía">
+                <figcaption>SANDÍA</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMzQwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjM0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWMxYzFjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzAlIiBzdG9wLWNvbG9yPSIjMzMzMzMzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMWExYTFhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzExMTExMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2FwIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM1NTU1NTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmYyZjJmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iNTAlIiBjeT0iNDUlIiByPSI1NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZThmZjNhIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZThmZjNhIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMzQwIiBmaWxsPSIjMGEwYTBhIi8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTUwIiByPSIxMzAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8cmVjdCB4PSI0NSIgeT0iMzUiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjU1IiByeD0iMTYiIGZpbGw9InVybCgjYm9keSkiIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iNDUiIHk9IjM1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjM0IiByeD0iMTYiIGZpbGw9InVybCgjY2FwKSIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI0NSIgcng9IjE1IiByeT0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODg4ODg4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSI1MyIgeT0iODAiIHdpZHRoPSI5NCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiMwZDBkMGQiIG9wYWNpdHk9IjAuOSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMTIwIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlOGZmM2EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5ERUFETFk8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxNDIiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEiPkhZRFJBVEU8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxNzgiIGZvbnQtc2l6ZT0iMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPiYjOTc2MDs8L3RleHQ+CiAgPHJlY3QgeD0iNjUiIHk9IjE5NiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjE2IiByeD0iMyIgZmlsbD0iI2U4ZmYzYSIgb3BhY2l0eT0iMC4xNSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMjA4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlOGZmM2EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIyIj5MSU3Dk048L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIyMzIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3IiBmaWxsPSIjOTk5OTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMSI+RUxFQ1RST0xZVEVTICYjODIyNjsgTkFUVVJBTDwvdGV4dD4KICA8dGV4dCB4PSIxMDAiIHk9IjI1MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjYuNSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+wqFISURSw4FUQVRFIFNJTiBMw41NSVRFUyE8L3RleHQ+CiAgPHJlY3QgeD0iNDUiIHk9IjI3MCIgd2lkdGg9IjExMCIgaGVpZ2h0PSIyMCIgcng9IjEyIiBmaWxsPSIjMmEyYTJhIi8+Cjwvc3ZnPg==" alt="Lata Deadly Hydrate sabor Limón">
+                <figcaption>LIMÓN</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMzQwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjM0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWMxYzFjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzAlIiBzdG9wLWNvbG9yPSIjMzMzMzMzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMWExYTFhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzExMTExMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2FwIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM1NTU1NTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmYyZjJmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iNTAlIiBjeT0iNDUlIiByPSI1NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjYjA2YmZmIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYjA2YmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMzQwIiBmaWxsPSIjMGEwYTBhIi8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTUwIiByPSIxMzAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8cmVjdCB4PSI0NSIgeT0iMzUiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjU1IiByeD0iMTYiIGZpbGw9InVybCgjYm9keSkiIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iNDUiIHk9IjM1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjM0IiByeD0iMTYiIGZpbGw9InVybCgjY2FwKSIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI0NSIgcng9IjE1IiByeT0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODg4ODg4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSI1MyIgeT0iODAiIHdpZHRoPSI5NCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiMwZDBkMGQiIG9wYWNpdHk9IjAuOSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMTIwIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiMDZiZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5ERUFETFk8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxNDIiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEiPkhZRFJBVEU8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxNzgiIGZvbnQtc2l6ZT0iMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPiYjOTc2MDs8L3RleHQ+CiAgPHJlY3QgeD0iNjUiIHk9IjE5NiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjE2IiByeD0iMyIgZmlsbD0iI2IwNmJmZiIgb3BhY2l0eT0iMC4xNSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMjA4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiMDZiZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIyIj5NT1JBPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMjMyIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEiPkVMRUNUUk9MWVRFUyAmIzgyMjY7IE5BVFVSQUw8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIyNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2LjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIwLjUiPsKhSElEUsOBVEFURSBTSU4gTMONTUlURVMhPC90ZXh0PgogIDxyZWN0IHg9IjQ1IiB5PSIyNzAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjAiIHJ4PSIxMiIgZmlsbD0iIzJhMmEyYSIvPgo8L3N2Zz4=" alt="Lata Deadly Hydrate sabor Mora">
+                <figcaption>MORA</figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <!-- Target audience -->
+    <div class="target-block">
+        <p class="section-tag">&#9632; PARA QUIÉN ES</p>
+        <h3 class="section-title" style="font-size:clamp(34px,4.5vw,52px)">NUESTRO <span>PÚBLICO</span></h3>
+        <div class="target-grid">
+            <div class="target-card">
+                <div class="tc-icon">?</div>
+                <h4>DEPORTISTAS</h4>
+                <p>Jóvenes activos que buscan hidratación real y efectiva antes, durante y después del ejercicio físico.</p>
+            </div>
+            <div class="target-card">
+                <div class="tc-icon">??</div>
+                <h4>CULTURA ALTERNATIVA</h4>
+                <p>Personas que se identifican con la música, el arte y los estilos de vida no convencionales.</p>
+            </div>
+            <div class="target-card">
+                <div class="tc-icon">??</div>
+                <h4>CONSUMO CONSCIENTE</h4>
+                <p>Quienes prefieren productos naturales, sostenibles y transparentes en su proceso de producción.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== CONTACTO ==================== -->
+<section id="contacto" class="section">
+    <p class="section-tag">&#9632; ESCRÍBENOS</p>
+    <h2 class="section-title">CONTACTO <span>/</span></h2>
+    <div class="divider"></div>
+
+    <p class="contacto-intro">
+        ¿Quieres probar Deadly Hydrate o conocer nuestros puntos de venta? Aquí encuentras dónde ubicarnos y cómo comunicarte con nosotros.
+    </p>
+
+    <div class="contacto-grid">
+        <div class="info-card">
+            <h3>?? Dirección</h3>
+            <p>Cra. 45 # 26-12, Bogotá D.C., Colombia</p>
+        </div>
+        <div class="info-card">
+            <h3>?? Teléfono</h3>
+            <p>+57 300 123 4567</p>
+        </div>
+        <div class="info-card">
+            <h3>?? Correo</h3>
+            <p>contacto@deadlyhydrate.co</p>
+        </div>
+        <div class="info-card">
+            <h3>?? Horario de atención</h3>
+            <p>Lunes a sábado &bull; 8:00 a.m. – 6:00 p.m.</p>
+        </div>
+    </div>
+</section>
+/* ===== CONTACTO - FORMULARIO ===== */
+#contacto { background: var(--bg-section); }
+.contacto-intro {
+    font-size: 16px; color: var(--gray);
+    max-width: 640px; line-height: 1.8; margin-bottom: 45px;
+}
+.contacto-layout {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 50px; align-items: start;
+}
+.contacto-info { display: flex; flex-direction: column; gap: 18px; }
+.contacto-info .info-card p { font-size: 15px; }
+
+.form-contacto {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,.06);
+    padding: 30px;
+}
+.form-contacto label {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 14px; letter-spacing: 3px; color: var(--lime);
+    display: block; margin-bottom: 8px; margin-top: 18px;
+}
+.form-contacto label:first-child { margin-top: 0; }
+.form-contacto input,
+.form-contacto select,
+.form-contacto textarea {
+    width: 100%; background: #0a0a0a; color: #fff;
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 13px 14px; font-family: 'Rajdhani', sans-serif;
+    font-size: 16px; outline: none;
+}
+.form-contacto input:focus,
+.form-contacto select:focus,
+.form-contacto textarea:focus { border-color: var(--lime); }
+.form-contacto textarea { min-height: 120px; resize: vertical; }
+.form-contacto .cta { border: none; cursor: pointer; width: 100%; }
+.form-ok {
+    display: none; margin-top: 15px; color: var(--lime);
+    font-weight: 600; text-align: center;
+}
+<!-- ==================== CONTACTO ==================== -->
+<section id="contacto" class="section">
+    <p class="section-tag">&#9632; HABLEMOS</p>
+    <h2 class="section-title">CONTÁCTENOS <span>/</span></h2>
+    <div class="divider"></div>
+    <p class="contacto-intro">¿Quieres vender Deadly Hydrate, ser distribuidor o solo decirnos qué sabor quieres? Llena el formulario y te respondemos.</p>
+
+    <div class="contacto-layout">
+        <div class="contacto-info">
+            <div class="info-card">
+                <h3>?? UBICACIÓN</h3>
+                <p>Bogotá, Colombia</p>
+            </div>
+            <div class="info-card">
+                <h3>?? CORREO</h3>
+                <p>deadlyhydrate@gmail.com</p>
+            </div>
+            <div class="info-card">
+                <h3>?? INSTAGRAM</h3>
+                <p>@deadlyhydrate.co</p>
+            </div>
+            <div class="info-card">
+                <h3>? HORARIO</h3>
+                <p>Lunes a Sábado - 9am a 6pm</p>
+            </div>
+        </div>
+
+        <form class="form-contacto" id="formContacto">
+            <label for="nombre">NOMBRE COMPLETO *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: David Romero" required>
+
+            <label for="correo">CORREO ELECTRÓNICO *</label>
+            <input type="email" id="correo" name="correo" placeholder="tu@correo.com" required>
+
+            <label for="telefono">CELULAR / WHATSAPP</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 300 123 4567">
+
+            <label for="asunto">¿DE QUÉ QUIERES HABLAR? *</label>
+            <select id="asunto" name="asunto" required>
+                <option value="">-- Elige una opción --</option>
+                <option value="Quiero comprar">Quiero comprar</option>
+                <option value="Quiero ser distribuidor">Quiero ser distribuidor</option>
+                <option value="Sugerencia de sabor">Sugerencia de sabor</option>
+                <option value="Otro">Otro</option>
+            </select>
+
+            <label for="mensaje">MENSAJE *</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos..." required></textarea>
+
+            <button type="submit" class="cta">ENVIAR MENSAJE</button>
+            <p class="form-ok" id="mensajeOk">? ¡Mensaje listo! Se abrió tu correo para enviarlo.</p>
+        </form>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <div class="footer-logo">DH ??</div>
+    <div class="footer-info">
+        <strong>Deadly Hydrate S.A.S.</strong><br>
+        David Alejandro Romero Sierra &nbsp;·&nbsp; Grado 11<br>
+        Colegio Virtual Siglo XXI &nbsp;·&nbsp; 2025
+    </div>
+    <div class="footer-slogan">¡HIDRÁTATE<br>SIN LÍMITES!</div>
+</footer>
+<script>
+document.getElementById('formContacto').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    const correo = document.getElementById('correo').value;
+    const telefono = document.getElementById('telefono').value;
+    const asunto = document.getElementById('asunto').value;
+    const mensaje = document.getElementById('mensaje').value;
+
+    const cuerpo = `Nombre: ${nombre}%0D%0ACorreo: ${correo}%0D%0ACelular: ${telefono}%0D%0AAsunto: ${asunto}%0D%0AMensaje: ${mensaje}`;
+    window.location.href = `mailto:deadlyhydrate@gmail.com?subject=${asunto} - ${nombre}&body=${cuerpo}`;
+    document.getElementById('mensajeOk').style.display = 'block';
+});
+</script>
+</body>
+</html> 
